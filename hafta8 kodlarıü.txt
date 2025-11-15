@@ -1,0 +1,34 @@
+SELECT        product_id, product_name, brand_id, category_id, model_year, list_price
+FROM            urunler
+WHERE        (list_price < 1520) AND (model_year BETWEEN 2016 AND 2018)
+.
+.
+.
+.
+SELECT        customer_id, first_name, last_name, phone, email, street, city, state, zip_code
+FROM            musteriler
+WHERE        (first_name LIKE 'c%')
+.
+.
+.
+.
+SELECT        COUNT(*) 
+FROM            musteriler
+WHERE        (first_name LIKE 'b%') AND (last_name LIKE 'm%')
+.
+.
+.
+.
+SELECT        COUNT(*) AS Expr1
+FROM            musteriler
+WHERE        first_name LIKE 'b%n';
+.
+.
+.
+SELECT        kategoriler.category_name, urunler.list_price, urunler.model_year
+FROM            kategoriler INNER JOIN
+                         urunler ON urunler.category_id = kategoriler.category_id
+WHERE        (urunler.list_price <
+                             (SELECT        AVG(list_price) AS Expr1
+                               FROM            urunler AS urunler_1))
+ORDER BY urunler.list_price
